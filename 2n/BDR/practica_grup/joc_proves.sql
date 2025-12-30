@@ -1,0 +1,13 @@
+-- Per cada acció formativa enviar el nom i cognoms del empleat que ho porta ademés del numero de participants inscrits
+-- L'acció formativa amb el maxim nombre de participants, sortida: nom de l'acció i nombre de participants
+-- Docents que han portat una acció formativa amb denominació Auditoria global
+-- Empleats menors de 30 anys que han portat una acció formativa de nivell superior
+-- Empleats que supervisen al menys un altre empleat.
+-- Projectes que no tenen cap pressupost aprovat
+-- Docent que ha portat més accións formatives
+-- Acció formativa amb mitjana de qualificació més alta
+-- Nombre d'empleats per cada departament
+-- Grup formatiu que no hagi fet cap acció formativa online
+-- Empleats que no tenen cap dispositiu assignat
+-- Accions formatives online impartides els caps de setmana
+-- Participants que han cursat accións de més d'una area professional

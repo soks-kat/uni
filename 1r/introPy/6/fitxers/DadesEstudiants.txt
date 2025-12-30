@@ -1,0 +1,5 @@
+5846978 Marta        Vidal        Pons          8.85
+6987412 Enric        Martinez     Sala          3.66
+1112233 Mariona      Domenech     Tevarez      10.0 
+8863745 Jose Manuel  Lopez        Mas           4.25
+7864752 Cristina     Barreda      de la Fuente  7.3 

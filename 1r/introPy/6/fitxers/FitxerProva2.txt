@@ -1,0 +1,16 @@
+Amayiro te envía a buscar los planes de ataque en la torre de Brakmar. 
+
+Vas al tercer piso de la torre, entras por la puerta de la derecha y presionas sobre el librero que está más hacia la derecha.
+Consigues la "Carta brakmariana".
+
+Luego tienes que ir a ver a Kapi Ta´han, que está en la milicia de Brakmar. Cuando entras a la milicia (donde está la estatua), 
+debes bajar por la escalera que está en la esquina inferior derecha y llegas donde el Kapi Ta´han.
+
+Luego debes ir a hablar con Rekojle [-30,35] y él te envía a hablar con Malicia Miseria (Está en la taberna [-22,39]).
+
+Hablas con ella, te da "Pata cubierta de pelos" y te dice que vayas a ver a Alse Tocreto en la Torre de Brakmar.
+
+Entras a la Torre de Brakmar y en el piso 1 vas a la izquerda, luego a la derecha, después bajas, hablas con Alse Tocreto 
+y cuando le lances la "Pata cubierta de pelos" presionas sobre el librero que está a la izquerda y consigues "Orden de anulación".
+
+Luego vas a ver a Amayiro. Finalizas la misión. 

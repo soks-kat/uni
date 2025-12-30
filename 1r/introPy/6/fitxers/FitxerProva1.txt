@@ -1,0 +1,17 @@
+La criptografia és, tradicionalment, l'estudi de formes de convertir informació 
+des de la seva forma original cap a un codi incomprensible, de forma que sigui 
+incomprensible pels que no coneguin aquesta tècnica. La criptografia moderna 
+utilitza les disciplines de les matemàtiques, la informàtica i l'electrotècnia. 
+Algunes aplicacions de la criptografia inclouen caixers automàtics, contrasenyes 
+i comerç electrònic.
+
+La criptologia és l'estudi dels criptosistemes: sistemes que ofereixen mitjans 
+segurs de comunicació amb els quals l'emissor oculta o xifra el missatge abans 
+de transmetre-ho perquè només un receptor autoritzat (o ningú) pugui desxifrar-
+ho. Les seves àrees principals d'interès són la criptografia i la criptoanàlisi, 
+però també inclou l'esteganografia com a part d'aquesta ciència aplicada. En 
+temps recents, l'interès per la criptologia s'ha estès també a altres 
+aplicacions, per part de la comunicació segura d'informació i, actualment, 
+una de les aplicacions més esteses de les tècniques i mètodes estudiats per la 
+criptologia és l'autenticitat de la informació digital (també anomenada 
+signatura digital).

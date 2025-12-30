@@ -1,0 +1,155 @@
+cataleg de accións formaives
+- tematica
+- durada
+- modelitats
+- dates
+- horaris
+- objectius
+- *edicións concretes/grups formatius*
+- codi grup
+- codi acció
+- nivell
+- denominació
+- area profesional
+- contingut
+- nom platafoma
+
+cada grup té accións
+- *numero*
+- nom
+- descripció
+- aforament máxim
+
+grup rep subvencions publiques o privades, pot rebre de més d'una institució (n-n)
+
+projecte amb el client (subvenció publica o privada)
+- *id*
+- nom
+- grup formatiu
+- presupostos?
+after
+un projecte conté presupostos (1-n)
+
+presupost
+- id de projecte
+- costos
+- preu
+- marge
+- estat
+- *numero*
+- empleat
+- data
+
+un presupost pot agrupar diversos grups formatius i viseversa (n-n)
+
+cartera clients
+- sector de tuitat
+- rao social
+- *cif*
+- no empleats
+- tel
+- correu
+- localitat
+
+docents formadors
+- nom, cognoms
+- especialitat
+- tarifa per hora
+- contacte
+
+un docent pot fer varies accións formatives, acció té un únic profesional  (n-1 relació)
+
+grup formatiu (probablement igual que el grup inicial)
+- *codi grup*
+- denominació
+- no participants
+- descripció
+- nom de fundació governmental
+- bonificació
+
+participants
+- dades personals (*cif*, dni, noms)
+- contacte (tel x3, email x2)
+- nivell d'estudi
+- situació laboral
+- data naixement
+- tipus cotització
+
+és matriculen a sessións formatives
+cada participant pot tenir diverses matricules (n-1?)
+cada acció formativa pot tenir diversos partivipants (n-n)
+
+matrícula
+- any
+- costos
+- diploma
+- qualificació
+- quin client treballa
+- *num* (unic pel participant)
+- cost adicional?
+
+cada matricula correspon a una única acció formativa (1-1?)
+si és en linea és registra la plataforma
+
+plataforma
+- *nom*
+- url
+- contrasenya
+
+cada acció s'imparteix en una única plataforma, la plataforma pot allotjar diverses accións (1-n)
+
+departaments (formació, venda, gestió, ...)
+- *nom*
+- adreça
+- tel
+- contacte
+- descripció
+
+empleats
+- *dni*
+- nom, cognoms
+- departament
+- treball
+- data de contractació
+- carnet (no ho trobo al excel)
+- tel
+- data naixement
+
+cada empleat pot empartir varies accións pero una acció té un empleat (n-1)
+empleat treballa en un unic departamant (n-1)
+si és coordinador registrem les persones sota seu, cada empleat té un únic supervisor (n-1)
+
+un coordinador pot tenir varios grups peró no a l'inversa (n-1)
+
+als empleats s'els registre tots els seus dispositius
+dispositiu
+- *id*
+- tipus
+- ram
+- memoria
+- cpu
+- model
+- marca
+- empleat (dni)
+
+(1 empleat - n dispositius)
+
+procés:
+- client ve
+- s'obre projecte
+- es determina quins grups formatius encaixen
+- és dona varios presuposts
+- es tria un
+- s'acaba de planejar les accións formatives del grup
+- es decideix dates d'inici, fi, els dies de la setmana (els horaris)
+- es desideix una persona coordinadora
+- contem si és subvencionament públic o privat
+- s'assigna el professorat
+- client rep llista de participants
+- els participants és matriculen
+
+
+- Docent vs treballador
+- Trust excel o video
+- Com s'ha de formatejar el informe
+- supervisor te grups?

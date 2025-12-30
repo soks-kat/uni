@@ -1,0 +1,12 @@
+UPDATE RECINTES
+SET HORARI =  TO_DATE('13/12/1899 21:00:00', 'DD/MM/YYYY HH24:MI:SS')
+WHERE NOM = 'Valira';
+
+DELETE FROM ENTRADES
+WHERE CODI_ESPECTACLE = (SELECT CODI_ESPECTACLE
+                         FROM ESPECTACLES
+                         WHERE NOM = 'La Faràndula')
+    AND DNI_CLIENT = (SELECT DNI_CLIENT
+                      FROM ESPECTADORS
+                      WHERE NOM = 'José' AND COGNOMS = 'Colorado Gris');
+COMMIT;

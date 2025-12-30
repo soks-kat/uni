@@ -1,0 +1,3 @@
+SELECT '"' || NOM || '"' || ' | ' || TO_CHAR(LENGTH(NOM)) || ' | ' || DUMP(NOM)
+FROM DEPARTAMENT
+WHERE UPPER(NOM) LIKE '%VENTA%';

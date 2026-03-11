@@ -21,7 +21,7 @@ $ Lambda(X) = L(x;theta_1)/L(x;theta_0) = product_(i=0)^n (f_1(x_i))/(f_0(x_i)) 
 En general aquí és farà alguna transformació a aquest productori per tal de tenir un estadistic amb una distribució conneguda.
 
 Es calcula un llindar $K_alpha$ tal que #link(<alpha>)[l'error de tipus I] sigui fixat a un valor concret $alpha$.
-Per tant el que volem és trobar $K_alpha$ tal que $P(Lambda(theta_0)<=k_alpha) >= 1- alpha$
+Per tant el que volem és trobar $ K_alpha$ tal que $  P(Lambda(theta_0) >= k_alpha)<=alpha <==> P(Lambda(theta_0)<=k_alpha) >= 1- alpha $
 
 - Si el teu estadistic mostral está per sota de $K_alpha$ $=>$ no rebutjes la hipotesis nula.
 - Si el teu estadistic mostral está per sobre de $K_alpha$ $=>$ rebutjes la hipotesis nula.

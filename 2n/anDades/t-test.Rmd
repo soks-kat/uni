@@ -1,0 +1,7 @@
+```{r cars.a}
+library(datasets)
+data(cars)
+
+mod.cars = lm (dist~speed, data = cars)
+summary(mod.cars)
+```

@@ -1,0 +1,21 @@
+run: build
+	./goldenSection
+
+build: goldenSection
+
+goldenSection: lib lib/main.o lib/goldenSection.o lib/func.o
+	gcc ./lib/main.o ./lib/goldenSection.o ./lib/func.o  -lm -lgsl -lgslcblas -o ./goldenSection
+
+lib:
+	mkdir -p ./lib
+
+lib/main.o: main.c
+	gcc -c main.c -Wall -o ./lib/main.o
+lib/goldenSection.o: goldenSection.c
+	gcc -c goldenSection.c -Wall  -o ./lib/goldenSection.o
+lib/func.o: func.c
+	gcc -c func.c -Wall  -o ./lib/func.o
+
+clean: 
+	rm goldenSection
+	rm -r ./lib

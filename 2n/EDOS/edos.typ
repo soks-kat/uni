@@ -1,3 +1,4 @@
+#import "@preview/tiptoe:0.4.0" as tiptoe
 #import "@preview/lilaq:0.5.0" as lq
 #import "@typst_template/gay:0.0.1": *
 #show: conf
@@ -18,12 +19,13 @@
       - Sistemes
       - Wronskia
       - Metodes feos
+      - Edo exacta
     ], [
       - Var sep
       - Intuició
       - Series
-      - Edo exacta
       - Grafiques
+      - Matrius
     ]
   ) <pending>
 ]
@@ -44,7 +46,7 @@ Igualant les dues equacions tenim
 $ C' e^(integral a(t)) = b(t) $
 $ C' = b(t)/e^(integral a(t)) $
 $ C = integral b(t)/e^(integral a(t)) $ <C>
-Donat $y_1-y_2 = y_h #h(1em) y = y_h + y_p<-$ una $y$ particular on $y_p = $ insertar la $C$ @C en la homogènia @homo i ens dona $y_p = integral b(t)/e^(integral a(t)) e^(integral a(t))$
+Donat $y_1-y_2 = y_h quad y = y_h + y_p<-$ una $y$ particular on $y_p = $ insertar la $C$ @C en la homogènia @homo i ens dona $y_p = integral b(t)/e^(integral a(t)) e^(integral a(t))$
 
 
 Finalment tenim
@@ -68,9 +70,9 @@ Substituint a $x = e^(lambda t)$ tenim $ <𝑒^(𝑎_1 𝑡) ,𝑒^(𝑎_2 𝑡)
 
 *Per $a_1$ i $a_2$ complexos:* <complexos>
 
-$a_2 = dash(a)_1 #h(1em) a_1 = a + b i #h(1em) a_2 = a - b i $
+$a_2 = dash(a)_1 quad a_1 = a + b i quad a_2 = a - b i $
 
-$ < e^((a + b i)t), e^((a - b i)t)> #h(1em) = #h(1em) <e^(a t)cos(b t), e^(a t)sin(b t)> $
+$ < e^((a + b i)t), e^((a - b i)t)> quad = quad <e^(a t)cos(b t), e^(a t)sin(b t)> $
 
 * Si $a_1 = a_2$:*
 
@@ -112,9 +114,9 @@ $ C(t) = t e^t arrow x_p = l_1 e^t + l_2 t e^t $ <nh_part>
 
 // Per la $C(t)$ és veu la base associada a aquesta funció, trobar la solució $lambda$ de la funció i després trobar les altres funcions que generen aquesta solució.
 // #example[
-//   $ e^t #h(1em) &-> #h(1em) <e^t> $
-//   $ sin(x) #h(1em) &-> #h(1em) <sin(x), cos(x)> $
-//   $ t e^t #h(1em) &-> #h(1em) <e^t, t e^t> $
+//   $ e^t quad &-> quad <e^t> $
+//   $ sin(x) quad &-> quad <sin(x), cos(x)> $
+//   $ t e^t quad &-> quad <e^t, t e^t> $
 // ]
 //
 // Es calcula la combinació lineal dels elements de la base, aquest és la solució particular de @nh_ini.
@@ -124,7 +126,7 @@ $ C(t) = t e^t arrow x_p = l_1 e^t + l_2 t e^t $ <nh_part>
 Si a la $x_p$ hi ha algún terme en comú amb $x_h$ és multiplica tots els termes de $x_p$ per $t$.
 //
 // #example(title: $x'' + x = t$)[
-//   Es construeix un polinomi del mateix grau.
+//   Es construeix un olinomi del mateix grau.
 //   $ x_p = l_1t + l_2 $
 // ]
 //
@@ -183,7 +185,7 @@ Aquestes homogènies $!=$ homoènies lineals.
 
 Una homogènia té la forma
 $ y' = f(y/x) $
-Es fa canvi de variable $u(x) = y(x)/x$ $#h(1em) y(x) = u(x)x$
+Es fa canvi de variable $u(x) = y(x)/x$ $quad y(x) = u(x)x$
 $ faint("derivant" y(x) ->) u'(x) x + u(x) = f(u(x)) faint(<-"substituint a" f(y/x)) $
 $ u(x)' = (f(u(x)) - u(x))/x $
 I es resol com de variables separades.
@@ -209,7 +211,7 @@ Es pot resoldre usant el canvi de variable $y=x^(1-n)$.
 $ x' = a_0(t) + a_1(t)x + a_2(t)x^2 $*
 Es pot resoldre usant una solució particular $alpha(t)$ usant el canvi $x(t) = alpha(t) + 1/y(t)$.
 
-= Equacións exctes
+= Equacións exactes
 *De la forma
 #block($ quad f(x,t)d t + g(x,t)d x = 0 "on" (partial f)/(partial x) = (partial g)/(partial t) $)*
 
@@ -220,8 +222,12 @@ La solució ve donada per les corbes de nivell definides per $V(x,t) = C, C in R
 
 $ (partial V)/(partial x) = g(x,t) $
 Integrem
-$ V = integral g(x,t) d x + K(t) $
+$ V = integral g(x,t) d x  = G(x, t) + K(t) $ <exacte_1> 
 Com que és integral hi ha una constant, com que l'integral és respecte $x$ la constant $K$ serà constant només respecte $x$ per tant pot estar en funció de $t$ 
+
+Derives @exacte_1 respecte $t$ per tenir $(d V)/(d t)$ aixi pots igualar_ho a $f$
+$ (d V)/(d t) = (d G)/(d t) + K'(t) = f(x, t) $
+ailles $K$ i fas plug a @exacte_1, el resultat final serà les corbes de nivell d'aquesta nova equació
 
 = Sistemes d'equacións <sistemes>
 *Per
@@ -239,6 +245,23 @@ $ 2:quad 1/b x''_1 - a/b x'_1 = c x_1 + 1/b x'_1 - a/b x_1 $
 $ 1/b x''_1 - (1 + a)/b x'_1 + (a/b - c) x_1 = 0 $
 Ara tens una equació lineal homogenia del mateix ordre que la dimensió del teu sistema d'equacións. #link(<2n_lin>)[Com resoldre lineals].
 
+= Matrius <matrius>
+*Per\ $x' = A x$*
+
+La resolució d'aquest sistema que és l'identitat al $0$ és diu la *matriu fonamental $Phi$*, en el cas que $A$ sigui una matriu de coefficients constants la matriu fonamental és defineix com 
+$ Phi(t) = e^(A t) $
+Aquest calcul és més factible si #link(<diagonalitzar>)[diagonalitzes] $A$
+$ e^(A t)= P e^(D t) P^(-1) $
+On 
+$ e^(D t) = 
+mat(
+  e^(lambda_1 t), 0, ..., 0;
+  0, dots.down, , dots.v;
+  dots.v, , dots.down, 0;
+  0,dots, 0, e^(lambda_n t)
+) $
+
+Si vols invertir el procés i trobar $A$ per una $Phi$ donada fas $A = Phi' crossmark Phi^(-1)$ per tant només pot haver hi una $A$ si $Phi$ és invertible ($"Det"(Phi) != 0$) i tots els seus components són derivables.
 
 = Variació amb condicions inicials i parametres
 Per veure com actua una funció respecte les seves condicions inicials o els seus parametres és fa la derivada respecte aquestes.
@@ -253,7 +276,7 @@ Per veure com actua una funció respecte les seves condicions inicials o els seu
 Resolem la edo inicial per trobar $x(t)$, Utilitem la condició inicial per trobar la constat con a funció de la condició inicial $C(x_0)$, fem plug d'aquest dins $x(t)$ per tenir 
 $ phi = x(t, x_0) $ <phi> 
 
-=== Utilitzant formul
+=== Utilitzant formula
 $ Phi = (partial x)/(partial x_0) $
 Tenim
 // $ cases(
@@ -363,21 +386,94 @@ Si $<x_1, x_2, ..., x_n>$ són linealment dependents $=>$ wronskià $= 0$.
 Per tant $<x_1, x_2, ..., x_n>$ són linealment independents $<==>$ wronskià $!= 0$.
 
 = Grafiques
+*Per un sistema de edos
+#block($ quad  cases(
+  x' = f_x (x, y),
+  y' = f_y (x, y)
+) $)*
+
+== Analitzar equilibris
+Els equilibris són els punts on $(x', y') = (0,0)$, Per analitzar-los hem de calcular els vaps i veps del jacobiá (també escrit com $D f$).
+$ D f = mat(
+  (partial f_x)/(partial x), (partial f_x)/(partial y);
+  (partial f_y)/(partial x), (partial f_y)/(partial y)
+) $
+
+Per trobar els vaps utilitzes el polinomi catacterístic
+$ P c(D f) = lambda^2 - "tr"(D f) lambda + "det"(D f) $
+
+Abans de seguir endavant amb aquest métode has de comprovar que als equilibris s'els pot aplicar el teorema de Grobman Hartman
+// #theorem()
+
 
 #let x = lq.linspace(-1, 2)
-#lq.diagram(
-  lq.vlines(0, stroke: purple),
-  lq.plot(
-    x, 
-    x => − (x −1),
-    // mark-size: 0,
+#show: lq.set-grid(
+  stroke: text-color.transparentize(40%)
+)
+#show: lq.set-diagram(
+  xaxis: (
+    stroke: text-color
   ),
-  lq.hlines(0, stroke: blue),
+  yaxis: (
+    stroke: text-color
+  )
+)
+#lq.diagram(
+  //lq.place(0,0)[#lq.mark()],
+  lq.line(
+    stroke: purple,
+    tip: tiptoe.stealth,
+    toe: tiptoe.stealth,
+    (-0.5, 0), (0.5, 0)
+  ),
+  lq.line(
+    stroke: purple,
+    tip: tiptoe.stealth.with(rev: true),
+    toe: tiptoe.stealth.with(rev: true),
+    (0, -0.5), (0, 0.5)
+  ),
+
+  //lq.place(1,0)[#lq.mark()],
+  lq.line(
+    stroke: purple,
+    tip: tiptoe.stealth.with(rev: true),
+    (0.5, 0), (1.5, 0)
+  ),
+  lq.line(
+    stroke: purple,
+    tip: tiptoe.stealth,
+    toe: tiptoe.stealth,
+    (0.64, 0.35), (1.35, -0.35)
+  ),
+
+  lq.scatter(
+    (0, 0, 1),
+    (0, -1, 0)
+  ),
+  
+  //lq.place(0,-1)[#lq.mark()],
+  lq.line(
+    stroke: purple,
+    tip: tiptoe.stealth,
+    (0, -0.5), (0, -1.5)
+  ),
+  
+  //lq.place(4/5, 1/5)[#lq.mark()],
+
+  // lq.contour(
+  //   lq.linspace(-2, 2, num: 20),
+  //   lq.linspace(-2, 2, num: 20),
+  //   (x, y) => (x * (1 - x - y)+ y * (-2 + 3 * x - 2 * y)),
+  //   // (x, y) => x * y,
+  //   map: color.map.icefire
+  //   // color: desaturated
+  // )
   lq.quiver(
-    lq.arange(-2, 3),
-    lq.arange(-2, 3),
+    lq.arange(-2, 3, step:0.5),
+    lq.arange(-2, 3, step:0.5),
     (x, y) => (x * (1 - x - y), y * (-2 + 3 * x - 2 * y)),
-    color: desaturated
+    color: desaturated,
+    scale: 0.05
   )
 )
 
@@ -404,9 +500,30 @@ Autonoma significa que $y' = f(y)$ una no autonoma seria $y' = f(y, t)$
 - $y(t)$ és monotona
 - $y(t) < c quad"i"quad y' >0 => lim_(x->oo) = c <=> c$ és un punt d'equilibri ie $f(c) = 0$ 
 
+== Matrius
+- és invertible $<=> "determinant" != 0 <=> "vaps" != 0$
+- vaps unics $=>$ veps linearment independents $=>$ diagonalitzable  
+
 = Apendix
 == Lineals segon ordre <2n_intu>
 #link(<2n_lin>)[$<-$ Torna] 
 
 Si pensem la derivada com una aplicació lineal $x' = x$ és equivalent a $x' = A x$ 
+
+== Diagonalització <diagonalitzar>
+#link(<matrius>)[$<-$ Torna]
+Una matriu quadrada $A$ és diagonalitzable si 
+- els vaps són únics o el nombre d'occurrencies és igual al nombre de veps generats per aquest vap
+- hi han $n$ veps linearment independents
+
+$ A = P D P^(-1) = (v_1| ...| v_n) 
+mat(
+  lambda_1, 0, ..., 0;
+  0, dots.down, , dots.v;
+  dots.v, , dots.down, 0;
+  0,dots, 0, lambda_n
+)
+(v_1| ...| v_n)^(-1)
+$
+On $v_i$ són els veps d'$A$ i $lambda_i$ els vaps.   
 

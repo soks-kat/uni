@@ -65,7 +65,7 @@ class Path:
         # >>> path.last, path.penultimate
     """
 
-    def __init__(self, route: list[int] | int):
+    def __init__(self, route: list[int] | int, cost = 0):
         self.route: list[int]
         if type(route) is list:
             self.route = route
@@ -77,7 +77,7 @@ class Path:
         if len(self.route) >= 2:
             self.penultimate: int = self.route[-2]
         # Real cost
-        self.g: float = 0
+        self.g: float = cost
         # Heuristic cost
         self.h: float = 0
         # Combination of the two
@@ -85,7 +85,7 @@ class Path:
 
     @override
     def __repr__(self) -> str:
-        return f"P({list(map(int, self.route))}, {self.g})"
+        return f"P({list(map(int, self.route))}, {self.g}, {self.h}, {self.f})"
 
     def __eq__(self, other):
         if other is not None:

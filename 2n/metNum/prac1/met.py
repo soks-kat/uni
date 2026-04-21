@@ -1,9 +1,8 @@
-from math import cos, pi, sqrt
-from typing import Callable
-from numpy import ma
+from math import cos, pi
 from sympy import Basic, Expr, symbols, diff, factorial, Interval, maximum, sympify, solve
 
 x = symbols('x')
+E = 2.71828
 
 def newton_cotes(f: Basic, a: float, b: float, m: int) -> float:
     resultat: float = 0
@@ -13,6 +12,7 @@ def newton_cotes(f: Basic, a: float, b: float, m: int) -> float:
     for i in range(m+1):
 
         resultat += alpha[m-1][i] * float(f.subs(x, xk))
+
         xk += h
 
     return resultat * h
@@ -38,7 +38,7 @@ def newton_cotes_composta(f: Basic, a: float, b: float, m: int, I: int) -> float
     h: float = (b - a)/I
     x: float = a
     x2: float = x + h
-    for i in range(I):
+    for _ in range(I):
 
         resultat += newton_cotes(f, x, x2, m)
         x += h
@@ -52,7 +52,7 @@ def error_newton_cotes_composta(f: Basic, a: float, b: float, m: int, I: int) ->
     if (m % 2) == 0:
         p += 1
 
-    df = diff(f, x, p)
+    df = diff(f, x, p+1)
 
     domain = Interval(a, b)
     maxim = maximum(df, x, domain)
@@ -115,6 +115,7 @@ def gauss_txebyshew(f: Basic, m: int) -> float:
     return resultat * pi/(m + 1)
 
 def error_gauss_txebyshew(f: Basic, m: int) -> float:
+    x = symbols('x')
     df = diff(f, x, 2*m + 2)
 
     domain = Interval(-1, 1)

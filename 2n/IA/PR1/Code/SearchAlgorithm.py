@@ -7,7 +7,6 @@ __author__ = '1752407'
 # Universitat Autonoma de Barcelona
 # _______________________________________________________________________________________
 
-from traitlets.utils import expand_path
 from SubwayMap import *
 from utils import *
 import os
@@ -177,9 +176,10 @@ def calculate_cost(expand_paths: list[Path], map: Map, type_preference: int=0) -
                     distance = euclidean_dist((parent['x'], parent['y']), (child['x'], child['y']))
                     path.update_g(distance)
 
-                time = map.connections[parent_idx][child_idx]
-                distance = time * parent['velocity']
-                path.update_g(distance)
+                else:
+                    time = map.connections[parent_idx][child_idx]
+                    distance = time * parent['velocity']
+                    path.update_g(distance)
 
         case 3:
             for path in expand_paths:
@@ -430,7 +430,7 @@ def Astar(origin_id: int, destination_id: int, map: Map, type_preference: int=0)
     return paths[0]
 
 
-def Astar_improved(origin_coord, destination_coord, map):
+def Astar_improved(origin_coord: tuple[float, float], destination_coord: tuple[float, float], map: Map):
     """
      A* Search algorithm
      Format of the parameter is:
@@ -442,4 +442,17 @@ def Astar_improved(origin_coord, destination_coord, map):
         Returns:
             list_of_path[0] (Path Class): The route that goes from origin_coord to destination_coord
     """
-    pass
+    map = copy.deepcopy(map)
+    map.add_station(0, 'Origin', "-1", origin_coord[0], origin_coord[1])
+    map.add_station(-1, 'Destination', "-1", destination_coord[0], destination_coord[1])
+    map.stations[0]['velocity'] = 5
+    map.stations[-1]['velocity'] = 5
+    map.connections[0] = {}
+
+    for id, data in map.stations.items():
+        if id != 0:
+            map.connections[0][id] = euclidean_dist(origin_coord, (data['x'], data['y']))/5
+        if id != -1: 
+            map.connections[id][-1] = euclidean_dist((data['x'], data['y']), origin_coord)/5
+
+    return Astar(0, -1, map, 1)

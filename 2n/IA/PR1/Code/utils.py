@@ -47,9 +47,9 @@ def read_cost_table(filename:str):
 
 def print_list_of_path(path_list: list[Path]):
     for p in path_list:
-        print("Route: {}".format(p.route))
+        print("Route: {}".format([int(x) for x in p.route]))
 
 
 def print_list_of_path_with_cost(path_list: list[Path]):
     for p in path_list:
-        print("Route: {}, \t Cost: {}".format(p.route, p.g))
+        print("Route: {}\t Cost: {}".format([int(x) for x in p.route], p.g))
